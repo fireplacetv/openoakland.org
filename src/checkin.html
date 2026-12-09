@@ -1,0 +1,32 @@
+---
+# Redirects /checkin/ to the check-in form, passing along any URL
+# parameters (e.g. /checkin/?event=hacknight -> form?event=hacknight).
+# To point at a different form, change target below.
+permalink: /checkin/
+layout: null
+sitemap: false
+target: https://form.fillout.com/t/onruLXkPv6us
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting&hellip;</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var target = new URL("{{ page.target }}");
+      new URLSearchParams(window.location.search).forEach(function (value, key) {
+        target.searchParams.append(key, value);
+      });
+      if (window.location.hash) target.hash = window.location.hash;
+      window.location.replace(target.toString());
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.target }}"></noscript>
+</head>
+<body>
+  <h1>Redirecting&hellip;</h1>
+  <a href="{{ page.target }}">Click here if you are not redirected.</a>
+</body>
+</html>
